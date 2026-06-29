@@ -3,13 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { navItems, navLabels, routes, footerLinks } from '../data/site'
+import { pickLocalized } from '../data/localize'
 import LanguageSwitcher from './LanguageSwitcher'
 import { images } from '../data/images'
 
 export default function Header() {
   const { i18n } = useTranslation()
-  const lang = i18n.language.startsWith('ar') ? 'ar' : 'en'
-  const labels = navLabels[lang]
+  const labels = pickLocalized(navLabels, i18n.language)
   const [open, setOpen] = useState(false)
   const [subOpen, setSubOpen] = useState(false)
 

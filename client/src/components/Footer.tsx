@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { MapPin, Mail, Phone } from 'lucide-react'
 import { footerContent, footerLinks, navLabels, routes } from '../data/site'
+import { pickLocalized } from '../data/localize'
 import { images } from '../data/images'
 
 export default function Footer() {
   const { i18n } = useTranslation()
-  const lang = i18n.language.startsWith('ar') ? 'ar' : 'en'
-  const content = footerContent[lang]
-  const labels = navLabels[lang]
+  const content = pickLocalized(footerContent, i18n.language)
+  const labels = pickLocalized(navLabels, i18n.language)
   const year = new Date().getFullYear()
 
   return (

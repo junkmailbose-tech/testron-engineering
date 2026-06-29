@@ -1,7 +1,4 @@
-export type ContentBundle<T> = {
-  en: T
-  ar: T
-}
+export type { ContentBundle } from './localize'
 
 export type Office = {
   city: string

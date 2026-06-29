@@ -2,11 +2,11 @@ import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 import { contactFormLabels } from '../data/site'
+import { pickLocalized } from '../data/localize'
 
 export default function ContactForm() {
   const { i18n } = useTranslation()
-  const lang = i18n.language.startsWith('ar') ? 'ar' : 'en'
-  const labels = contactFormLabels[lang]
+  const labels = pickLocalized(contactFormLabels, i18n.language)
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {

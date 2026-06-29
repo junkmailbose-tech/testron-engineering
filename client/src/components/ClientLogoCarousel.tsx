@@ -20,12 +20,12 @@ export default function ClientLogoCarousel({ title }: ClientLogoCarouselProps) {
             {logos.map((src, index) => (
               <div
                 key={`${src}-${index}`}
-                className="group/card flex h-24 w-44 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-slate-900/50 p-5 transition-all duration-300 hover:border-brand-400/60 hover:bg-brand-500/10 hover:shadow-lg hover:shadow-brand-500/25"
+                className="group/card flex h-24 w-44 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-slate-900/50 p-2 transition-all duration-300 hover:border-brand-400/60 hover:bg-brand-500/10 hover:shadow-lg hover:shadow-brand-500/25"
               >
                 <img
                   src={src}
                   alt=""
-                  className="max-h-12 max-w-full object-contain opacity-50 grayscale transition-all duration-300 group-hover/card:scale-105 group-hover/card:opacity-100 group-hover/card:grayscale-0"
+                  className="max-h-[4.75rem] max-w-[calc(100%-0.25rem)] object-contain opacity-50 grayscale transition-all duration-300 group-hover/card:scale-105 group-hover/card:opacity-100 group-hover/card:grayscale-0"
                 />
               </div>
             ))}

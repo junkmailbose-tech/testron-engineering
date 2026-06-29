@@ -1,29 +1,36 @@
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
+import {
+  isRtlLanguage,
+  LANGUAGE_NAMES,
+  SUPPORTED_LANGUAGES,
+  resolveLanguage,
+} from './languages'
 
-export const RTL_LANGUAGES = ['ar', 'he', 'fa', 'ur'] as const
-
-export function isRtlLanguage(lang: string): boolean {
-  return RTL_LANGUAGES.some((rtl) => lang.startsWith(rtl))
-}
+export { isRtlLanguage, LANGUAGE_NAMES, SUPPORTED_LANGUAGES, resolveLanguage }
+export type { LanguageCode } from './languages'
 
 export function applyDocumentDirection(lang: string) {
-  const dir = isRtlLanguage(lang) ? 'rtl' : 'ltr'
-  document.documentElement.dir = dir
-  document.documentElement.lang = lang.split('-')[0]
+  const code = resolveLanguage(lang)
+  document.documentElement.dir = isRtlLanguage(code) ? 'rtl' : 'ltr'
+  document.documentElement.lang = code
 }
+
+const languageResources = Object.fromEntries(
+  SUPPORTED_LANGUAGES.map((code) => [
+    code,
+    { translation: { language: LANGUAGE_NAMES } },
+  ]),
+)
 
 i18n
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: {
-      en: { translation: { language: { en: 'English', ar: 'العربية' } } },
-      ar: { translation: { language: { en: 'English', ar: 'العربية' } } },
-    },
+    resources: languageResources,
     fallbackLng: 'en',
-    supportedLngs: ['en', 'ar'],
+    supportedLngs: [...SUPPORTED_LANGUAGES],
     interpolation: { escapeValue: false },
     detection: {
       order: ['localStorage', 'navigator'],

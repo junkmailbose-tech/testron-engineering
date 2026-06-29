@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import type { ContentBundle } from '../data/types'
+import { resolveLanguage } from '../i18n/languages'
+import type { ContentBundle } from '../data/localize'
 
 export function useLocalizedContent<T>(bundle: ContentBundle<T>): T {
   const { i18n } = useTranslation()
-  return (i18n.language.startsWith('ar') ? bundle.ar : bundle.en) as T
+  const lang = resolveLanguage(i18n.language)
+  return bundle[lang]
 }

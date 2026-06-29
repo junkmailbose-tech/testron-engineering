@@ -11,7 +11,7 @@ import { routes } from './data/site'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<Layout />}>
           <Route path={routes.home} element={<HomePage />} />

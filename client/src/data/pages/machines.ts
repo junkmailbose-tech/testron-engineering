@@ -1,48 +1,32 @@
 import { createContentBundle, type ContentBundle } from '../localize'
 import type { SpecRow } from '../types'
 import { images } from '../images'
+import {
+  specRowsAr,
+  specRowsEn,
+  specRowsEs,
+  specRowsFr,
+  specRowsHi,
+  specRowsPt,
+  specRowsZh,
+  specTableLabels,
+} from './machinesSpecs'
 
 export type MachinesContent = {
   pageTitle: string
   hero: { title: string; paragraphs: string[]; strengths: string[] }
   applications: { title: string; items: string[]; note: string }
-  specs: { title: string; rows: SpecRow[] }
+  specs: {
+    title: string
+    parameterLabel: string
+    specificationLabel: string
+    rows: SpecRow[]
+  }
   advantages: { title: string; items: string[] }
   customization: { title: string; intro: string; items: string[]; closing: string }
   support: { title: string; intro: string; items: string[] }
   closing: { title: string; paragraphs: string[] }
 }
-
-const specRowsEn: SpecRow[] = [
-  { parameter: 'Screw Diameter', specification: '14 mm – 97 mm' },
-  { parameter: 'Screw Type', specification: 'Co-rotating, modular segmented design' },
-  { parameter: 'L/D Ratio', specification: '24:1 – 60:1 (customisable)' },
-  { parameter: 'Throughput', specification: '0.5 kg/hr (30 ml) – 1200+ kg/hr @ density 1' },
-  { parameter: 'Screw Speed', specification: '50 – 1200 rpm (VFD-controlled)' },
-  { parameter: 'Main Motor Power', specification: '1 HP – 500+ HP (application dependent)' },
-  { parameter: 'Gearbox', specification: 'Heavy-duty, high-torque transmission & coupling system' },
-  { parameter: 'Heating Zones', specification: '4 – 16 PID angular phase-controlled zones' },
-  { parameter: 'Max Processing Temperature', specification: 'Up to 400°C (depending on material)' },
-  { parameter: 'Control System', specification: 'PLC + HMI interface with recipe control' },
-  {
-    parameter: 'Feeding Options',
-    specification:
-      'Gravimetric / Volumetric / Density Feeders / Forced spray Lubrication System',
-  },
-  {
-    parameter: 'Downstream Options',
-    specification: 'Strand Pelletizer / Underwater Pelletizer / Die Face Cutter / Conveyer',
-  },
-  {
-    parameter: 'Cooling System',
-    specification: 'Water cooling / forced air system / Plate type heat exchanger',
-  },
-  { parameter: 'Electrical Supply', specification: '380–440V, 3-Phase, 50/60Hz & 110V' },
-  {
-    parameter: 'Warranty',
-    specification: '24 Months Standard (physical damage; electrical damage excluded)',
-  },
-]
 
 export const machinesContent: ContentBundle<MachinesContent> = createContentBundle({
   en: {
@@ -79,6 +63,8 @@ export const machinesContent: ContentBundle<MachinesContent> = createContentBund
     },
     specs: {
       title: 'Unified Technical Specifications (14 mm – 97 mm)',
+      parameterLabel: specTableLabels.en.parameter,
+      specificationLabel: specTableLabels.en.specification,
       rows: specRowsEn,
     },
     advantages: {
@@ -158,7 +144,9 @@ export const machinesContent: ContentBundle<MachinesContent> = createContentBund
     },
     specs: {
       title: 'المواصفات الفنية الموحدة (14 مم – 97 مم)',
-      rows: specRowsEn,
+      parameterLabel: specTableLabels.ar.parameter,
+      specificationLabel: specTableLabels.ar.specification,
+      rows: specRowsAr,
     },
     advantages: {
       title: 'المزايا الهندسية الرئيسية',
@@ -236,7 +224,9 @@ export const machinesContent: ContentBundle<MachinesContent> = createContentBund
     },
     specs: {
       title: '统一技术规格（14 mm – 97 mm）',
-      rows: specRowsEn,
+      parameterLabel: specTableLabels.zh.parameter,
+      specificationLabel: specTableLabels.zh.specification,
+      rows: specRowsZh,
     },
     advantages: {
       title: '核心工程优势',
@@ -314,7 +304,9 @@ export const machinesContent: ContentBundle<MachinesContent> = createContentBund
     },
     specs: {
       title: 'एकीकृत तकनीकी विनिर्देश (14 mm – 97 mm)',
-      rows: specRowsEn,
+      parameterLabel: specTableLabels.hi.parameter,
+      specificationLabel: specTableLabels.hi.specification,
+      rows: specRowsHi,
     },
     advantages: {
       title: 'प्रमुख इंजीनियरिंग लाभ',
@@ -393,7 +385,9 @@ export const machinesContent: ContentBundle<MachinesContent> = createContentBund
     },
     specs: {
       title: 'Especificaciones técnicas unificadas (14 mm – 97 mm)',
-      rows: specRowsEn,
+      parameterLabel: specTableLabels.es.parameter,
+      specificationLabel: specTableLabels.es.specification,
+      rows: specRowsEs,
     },
     advantages: {
       title: 'Ventajas de ingeniería clave',
@@ -472,7 +466,9 @@ export const machinesContent: ContentBundle<MachinesContent> = createContentBund
     },
     specs: {
       title: 'Spécifications techniques unifiées (14 mm – 97 mm)',
-      rows: specRowsEn,
+      parameterLabel: specTableLabels.fr.parameter,
+      specificationLabel: specTableLabels.fr.specification,
+      rows: specRowsFr,
     },
     advantages: {
       title: 'Avantages techniques clés',
@@ -551,7 +547,9 @@ export const machinesContent: ContentBundle<MachinesContent> = createContentBund
     },
     specs: {
       title: 'Especificações técnicas unificadas (14 mm – 97 mm)',
-      rows: specRowsEn,
+      parameterLabel: specTableLabels.pt.parameter,
+      specificationLabel: specTableLabels.pt.specification,
+      rows: specRowsPt,
     },
     advantages: {
       title: 'Principais vantagens de engenharia',

@@ -1,6 +1,18 @@
 import type { SpecRow } from '../data/types'
 
-export default function SpecTable({ title, rows }: { title: string; rows: SpecRow[] }) {
+type SpecTableProps = {
+  title: string
+  rows: SpecRow[]
+  parameterLabel: string
+  specificationLabel: string
+}
+
+export default function SpecTable({
+  title,
+  rows,
+  parameterLabel,
+  specificationLabel,
+}: SpecTableProps) {
   return (
     <section className="py-12">
       <h2 className="mb-6 text-2xl font-bold text-white">{title}</h2>
@@ -8,8 +20,8 @@ export default function SpecTable({ title, rows }: { title: string; rows: SpecRo
         <table className="w-full min-w-[640px] text-start text-sm">
           <thead className="bg-white/5 text-slate-300">
             <tr>
-              <th className="px-4 py-3 font-semibold">Parameter</th>
-              <th className="px-4 py-3 font-semibold">Specification</th>
+              <th className="px-4 py-3 font-semibold">{parameterLabel}</th>
+              <th className="px-4 py-3 font-semibold">{specificationLabel}</th>
             </tr>
           </thead>
           <tbody>

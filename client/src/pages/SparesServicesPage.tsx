@@ -3,6 +3,7 @@ import { useLocalizedContent } from '../hooks/useLocalizedContent'
 import { sparesServicesContent } from '../data/pages/sparesServices'
 import { images } from '../data/images'
 import PageHero from '../components/PageHero'
+import { PageClientsSection } from '../components/LetsTalkSection'
 import { routes } from '../data/site'
 
 export default function SparesServicesPage() {
@@ -64,6 +65,8 @@ export default function SparesServicesPage() {
           <img src={images.flagCanada} alt="Canada" className="h-10 w-10" />
         </div>
       </div>
+
+      <PageClientsSection />
     </main>
   )
 }

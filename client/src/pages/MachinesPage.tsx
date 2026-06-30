@@ -1,11 +1,9 @@
-import { Link } from 'react-router-dom'
 import { useLocalizedContent } from '../hooks/useLocalizedContent'
 import { machinesContent } from '../data/pages/machines'
 import { images } from '../data/images'
 import PageHero from '../components/PageHero'
 import SpecTable from '../components/SpecTable'
-import ContactForm from '../components/ContactForm'
-import { routes } from '../data/site'
+import { PageClientsSection } from '../components/LetsTalkSection'
 
 export default function MachinesPage() {
   const content = useLocalizedContent(machinesContent)
@@ -55,7 +53,12 @@ export default function MachinesPage() {
           <p className="mt-4 text-sm italic text-slate-500">{content.applications.note}</p>
         </section>
 
-        <SpecTable title={content.specs.title} rows={content.specs.rows} />
+        <SpecTable
+          title={content.specs.title}
+          rows={content.specs.rows}
+          parameterLabel={content.specs.parameterLabel}
+          specificationLabel={content.specs.specificationLabel}
+        />
 
         <section className="py-12">
           <h2 className="text-2xl font-bold text-white">{content.advantages.title}</h2>
@@ -97,19 +100,9 @@ export default function MachinesPage() {
             </p>
           ))}
         </section>
-
-        <section className="mt-16">
-          <h2 className="text-3xl font-bold text-white">Let&apos;s Talk!!!</h2>
-          <div className="mt-8 grid gap-12 lg:grid-cols-2">
-            <ContactForm />
-            <div className="text-slate-400">
-              <Link to={routes.contact} className="text-brand-400 hover:text-brand-300">
-                View contact offices →
-              </Link>
-            </div>
-          </div>
-        </section>
       </div>
+
+      <PageClientsSection />
     </main>
   )
 }

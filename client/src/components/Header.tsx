@@ -62,12 +62,6 @@ export default function Header() {
 
         <div className="hidden items-center gap-4 lg:flex">
           <LanguageSwitcher />
-          <Link
-            to={routes.contact}
-            className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition-all hover:bg-brand-500"
-          >
-            {labels.contact}
-          </Link>
         </div>
 
         <div className="flex items-center gap-3 lg:hidden">
@@ -119,13 +113,6 @@ export default function Header() {
                 ))}
             </div>
           )}
-          <Link
-            to={routes.contact}
-            onClick={() => setOpen(false)}
-            className="mt-2 block rounded-full bg-brand-600 px-4 py-3 text-center text-sm font-semibold text-white"
-          >
-            {labels.contact}
-          </Link>
         </nav>
       )}
     </header>

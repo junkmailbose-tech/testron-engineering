@@ -2,6 +2,7 @@ import { useLocalizedContent } from '../hooks/useLocalizedContent'
 import { aboutContent } from '../data/pages/about'
 import PageHero from '../components/PageHero'
 import AboutStorySection from '../components/AboutStorySection'
+import { PageClientsSection } from '../components/LetsTalkSection'
 
 export default function AboutPage() {
   const content = useLocalizedContent(aboutContent)
@@ -56,6 +57,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <PageClientsSection />
     </main>
   )
 }

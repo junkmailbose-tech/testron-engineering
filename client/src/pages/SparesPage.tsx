@@ -1,7 +1,7 @@
 import { useLocalizedContent } from '../hooks/useLocalizedContent'
 import { sparesContent } from '../data/pages/spares'
 import PageHero from '../components/PageHero'
-import ContactForm from '../components/ContactForm'
+import { PageClientsSection } from '../components/LetsTalkSection'
 import { images } from '../data/images'
 
 export default function SparesPage() {
@@ -57,14 +57,9 @@ export default function SparesPage() {
             className="mt-8 rounded-xl border border-white/10 lg:mt-0"
           />
         </section>
-
-        <section className="mt-16">
-          <h2 className="text-3xl font-bold text-white">Let&apos;s Talk!!!</h2>
-          <div className="mt-8 max-w-2xl">
-            <ContactForm />
-          </div>
-        </section>
       </div>
+
+      <PageClientsSection />
     </main>
   )
 }

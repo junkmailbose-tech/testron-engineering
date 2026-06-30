@@ -189,6 +189,16 @@ export const clientsSection = {
   pt: { title: 'Nossos clientes' },
 } as const
 
+export const letsTalkSection = {
+  en: { title: "Let's Talk!!!" },
+  ar: { title: 'لنتحدث!!!' },
+  zh: { title: '联系我们！' },
+  hi: { title: 'आइए बात करें!!!' },
+  es: { title: '¡Hablemos!' },
+  fr: { title: 'Parlons-en !!!' },
+  pt: { title: 'Vamos conversar!!!' },
+} as const
+
 export const contactFormLabels = {
   en: {
     name: 'Name *',

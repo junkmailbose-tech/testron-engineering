@@ -1,20 +1,18 @@
-import { Outlet } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
+import { Outlet, useLocation } from 'react-router-dom'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import ClientLogoCarousel from '../components/ClientLogoCarousel'
-import { pickLocalized } from '../data/localize'
-import { clientsSection } from '../data/site'
+import StickyContactForm from '../components/StickyContactForm'
+import { routes } from '../data/site'
 
 export default function Layout() {
-  const { i18n } = useTranslation()
-  const clients = pickLocalized(clientsSection, i18n.language)
+  const { pathname } = useLocation()
+  const showStickyContact = pathname !== routes.contact
 
   return (
     <>
       <Header />
       <Outlet />
-      <ClientLogoCarousel title={clients.title} />
+      {showStickyContact && <StickyContactForm />}
       <Footer />
     </>
   )

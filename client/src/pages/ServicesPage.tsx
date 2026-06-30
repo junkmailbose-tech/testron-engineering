@@ -1,7 +1,7 @@
 import { useLocalizedContent } from '../hooks/useLocalizedContent'
 import { servicesContent } from '../data/pages/services'
 import PageHero from '../components/PageHero'
-import ContactForm from '../components/ContactForm'
+import { PageClientsSection } from '../components/LetsTalkSection'
 
 export default function ServicesPage() {
   const content = useLocalizedContent(servicesContent)
@@ -50,14 +50,9 @@ export default function ServicesPage() {
             </article>
           ))}
         </div>
-
-        <section className="mt-16">
-          <h2 className="text-3xl font-bold text-white">Let&apos;s Talk!!!</h2>
-          <div className="mt-8 max-w-2xl">
-            <ContactForm />
-          </div>
-        </section>
       </div>
+
+      <PageClientsSection />
     </main>
   )
 }

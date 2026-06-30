@@ -4,7 +4,7 @@ import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 import { contactFormLabels } from '../data/site'
 import { pickLocalized } from '../data/localize'
 
-export default function ContactForm() {
+export default function ContactForm({ compact = false }: { compact?: boolean }) {
   const { i18n } = useTranslation()
   const labels = pickLocalized(contactFormLabels, i18n.language)
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -32,14 +32,16 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-sm sm:p-8"
+      className={`rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm ${
+        compact ? 'border-0 bg-transparent p-0' : 'p-6 sm:p-8'
+      }`}
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={`grid gap-5 ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
         <Field label={labels.name} name="name" required />
         <Field label={labels.phone} name="phone" required />
         <Field label={labels.email} name="email" type="email" required />
         <Field label={labels.city} name="city" required />
-        <div className="sm:col-span-2">
+        <div className={compact ? '' : 'sm:col-span-2'}>
           <label htmlFor="country" className="mb-1.5 block text-sm font-medium text-slate-300">
             {labels.country}
           </label>
@@ -61,7 +63,7 @@ export default function ContactForm() {
             <option value="United States">United States</option>
           </select>
         </div>
-        <div className="sm:col-span-2">
+        <div className={compact ? '' : 'sm:col-span-2'}>
           <Field label={labels.address} name="address" required />
         </div>
         <Field label={labels.subject} name="subject" />
@@ -74,7 +76,7 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={compact ? 3 : 5}
           className="w-full rounded-xl border border-white/10 bg-slate-900/50 px-4 py-3 text-sm text-white focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30"
         />
       </div>

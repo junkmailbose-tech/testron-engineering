@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Send, CheckCircle, AlertCircle } from 'lucide-react'
 import { contactFormLabels } from '../data/site'
 import { pickLocalized } from '../data/localize'
+import { submitContactForm } from '../utils/submitContactForm'
 
 export default function ContactForm({ compact = false }: { compact?: boolean }) {
   const { i18n } = useTranslation()
@@ -13,14 +14,10 @@ export default function ContactForm({ compact = false }: { compact?: boolean }) 
     e.preventDefault()
     setStatus('sending')
     const form = e.currentTarget
-    const data = Object.fromEntries(new FormData(form))
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>
 
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
+      const res = await submitContactForm(data)
       if (!res.ok) throw new Error('Failed')
       setStatus('success')
       form.reset()

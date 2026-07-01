@@ -47,9 +47,20 @@ app.post('/api/contact', async (req, res) => {
 
       await transporter.sendMail({
         from: process.env.SMTP_FROM || process.env.SMTP_USER,
-        to: process.env.CONTACT_TO || 'enquiry@testronengineering.com',
+        to: process.env.CONTACT_TO || 'thejas.dharmaraj@testronengineering.com',
         replyTo: email,
-        subject: `Website enquiry from ${name}`,
+        subject: subject ? `Website enquiry: ${subject}` : `Website enquiry from ${name}`,
+        html: [
+          `<p><strong>Name:</strong> ${name}</p>`,
+          `<p><strong>Email:</strong> ${email}</p>`,
+          `<p><strong>Phone:</strong> ${phone || 'N/A'}</p>`,
+          `<p><strong>City:</strong> ${city || 'N/A'}</p>`,
+          `<p><strong>Country:</strong> ${country || 'N/A'}</p>`,
+          `<p><strong>Address:</strong> ${address || 'N/A'}</p>`,
+          `<p><strong>Subject:</strong> ${subject || 'N/A'}</p>`,
+          `<p><strong>Message:</strong></p>`,
+          `<p>${(message || '').replace(/\n/g, '<br>')}</p>`,
+        ].join('\n'),
         text: [
           `Name: ${name}`,
           `Email: ${email}`,

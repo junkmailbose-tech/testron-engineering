@@ -8,6 +8,10 @@ export const routes = {
   contact: '/contact-us',
 } as const
 
+export const contactConfig = {
+  recipientEmail: 'thejas.dharmaraj@testronengineering.com',
+} as const
+
 export type RouteKey = keyof typeof routes
 
 export const navItems: { key: RouteKey; path: string }[] = [
